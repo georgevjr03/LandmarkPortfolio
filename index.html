@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Kaimoottil — Buying Intern · Landmark Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C0392B;
+    --red-light: #E74C3C;
+    --dark: #0F0F0F;
+    --mid: #1E1E1E;
+    --card: #181818;
+    --border: #2A2A2A;
+    --text: #E8E8E8;
+    --muted: #888;
+    --accent: #F5E6D3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(15,15,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: 
+      radial-gradient(ellipse 60% 60% at 80% 20%, rgba(192,57,43,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(192,57,43,0.06) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: rgba(192,57,43,0.15);
+    border: 1px solid rgba(192,57,43,0.3);
+    color: var(--red-light);
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.4); } }
+
+  h1.hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1.hero-name em { color: var(--red); font-style: normal; }
+  .hero-role {
+    font-size: 1.3rem;
+    color: var(--muted);
+    font-weight: 400;
+    margin: 1.2rem 0 1.8rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-pitch {
+    font-size: 1.05rem;
+    color: var(--text);
+    max-width: 600px;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+    line-height: 1.8;
+  }
+  .hero-pitch strong { color: var(--red-light); font-weight: 600; }
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--red-light); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--muted); color: var(--text); }
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--red);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.3rem; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.75rem;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin-bottom: 1rem;
+  }
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  h2.section-title em { color: var(--red); font-style: normal; }
+  .section-subtitle { color: var(--muted); font-size: 1rem; max-width: 540px; margin-bottom: 4rem; }
+  .divider { width: 40px; height: 3px; background: var(--red); margin: 1.2rem 0 1.5rem; }
+
+  /* WHY LANDMARK */
+  .landmark-section { background: var(--mid); }
+  .landmark-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .landmark-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: border-color 0.2s;
+  }
+  .landmark-card:hover { border-color: rgba(192,57,43,0.4); }
+  .landmark-card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+  .landmark-card h3 { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.6rem; }
+  .landmark-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+  .landmark-card p strong { color: var(--red-light); font-weight: 500; }
+
+  /* DATA MATCH */
+  .match-section { background: var(--dark); }
+  .match-table { width: 100%; border-collapse: collapse; }
+  .match-table th {
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--red);
+    padding: 0.8rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .match-table td {
+    padding: 1.1rem 1.2rem;
+    border-bottom: 1px solid rgba(42,42,42,0.6);
+    font-size: 0.9rem;
+    vertical-align: top;
+  }
+  .match-table tr:last-child td { border-bottom: none; }
+  .match-table td:first-child { color: var(--muted); width: 38%; }
+  .match-table td:nth-child(2) { color: var(--text); }
+  .match-badge {
+    display: inline-block;
+    background: rgba(192,57,43,0.15);
+    color: var(--red-light);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-left: 0.8rem;
+    vertical-align: middle;
+  }
+
+  /* EXPERIENCE */
+  .exp-section { background: var(--mid); }
+  .exp-timeline { position: relative; }
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+  }
+  .exp-item {
+    padding-left: 2.5rem;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -4px; top: 0.4rem;
+    width: 10px; height: 10px;
+    background: var(--red);
+    border-radius: 50%;
+    border: 2px solid var(--mid);
+  }
+  .exp-meta {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 0.5rem; flex-wrap: wrap;
+  }
+  .exp-date {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .exp-company {
+    font-size: 0.78rem;
+    color: var(--red);
+    font-weight: 500;
+  }
+  .exp-item h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+  }
+  .exp-points { list-style: none; }
+  .exp-points li {
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding: 0.2rem 0 0.2rem 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .exp-points li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--red);
+    font-size: 0.75rem;
+  }
+  .exp-points li strong { color: var(--text); font-weight: 500; }
+
+  /* SKILLS */
+  .skills-section { background: var(--dark); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.8rem;
+  }
+  .skill-card h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--red);
+    margin-bottom: 1rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+    font-size: 0.8rem;
+  }
+
+  /* CREDENTIALS */
+  .creds-section { background: var(--mid); }
+  .creds-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+  .cred-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.4rem;
+  }
+  .cred-icon {
+    width: 42px; height: 42px;
+    background: rgba(192,57,43,0.12);
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+  }
+  .cred-body h4 { font-size: 0.92rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+  .cred-body p { font-size: 0.8rem; color: var(--muted); }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--dark);
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  .contact-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .contact-section p { color: var(--muted); margin-bottom: 2.5rem; font-size: 1rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.8rem 1.5rem;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--red); color: var(--text); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero, section { padding: 6rem 1.5rem 4rem; }
+    .landmark-grid, .creds-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">George <span>Kaimoottil</span></div>
+  <ul class="nav-links">
+    <li><a href="#why">Why Landmark</a></li>
+    <li><a href="#match">Skills Match</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Applying for · Buying Intern · Landmark Group Dubai</div>
+    <h1 class="hero-name">George<br><em>Kaimoottil</em></h1>
+    <p class="hero-role">Data Operations · Retail Intelligence · UAE-Based, Ready Now</p>
+    <p class="hero-pitch">
+      I've spent the last year as the <strong>sole data backbone</strong> for enterprise retail systems across UAE and KSA — generating stock and sales reports, verifying data integrity across 500+ live records, and serving as the primary information hub for cross-territory queries. That's not a description of what I want to do at Landmark. <strong>It's what I already do.</strong>
+    </p>
+    <div class="hero-ctas">
+      <a href="#match" class="btn-primary">See the Skills Match</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label">Live markets managed simultaneously<br>(UAE + KSA)</div>
+      </div>
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Records maintained with<br>zero disruption</div>
+      </div>
+      <div>
+        <div class="stat-num">7×</div>
+        <div class="stat-label">Reporting performance<br>improvement delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">0</div>
+        <div class="stat-label">Days to start — immediate<br>availability · own UAE visa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY LANDMARK -->
+<section class="landmark-section" id="why">
+  <div class="section-label">Alignment</div>
+  <h2 class="section-title">Why <em>Landmark</em> Group</h2>
+  <div class="divider"></div>
+  <p class="section-subtitle">Landmark's mission to inspire and delight customers across 2,000+ stores is only possible when the data behind every product is clean, fast, and decision-ready. That's where I come in.</p>
+  <div class="landmark-grid">
+    <div class="landmark-card">
+      <div class="landmark-card-icon">🗺️</div>
+      <h3>Scale That Demands Precision</h3>
+      <p>With operations across 21+ countries and a portfolio spanning fashion, home, and leisure, Landmark doesn't have room for sloppy data. I've maintained <strong>zero-error records</strong> under government-level compliance requirements — exactly the standard your buying operation demands.</p>
+    </div>
+    <div class="landmark-card">
+      <div class="landmark-card-icon">📊</div>
+      <h3>Report-Driven Buying Culture</h3>
+      <p>Landmark's buying decisions flow from territory-wide sales data. I already generate those reports — stock movement, sales trends, reorder triggers — for multi-territory enterprise clients. <strong>The workflow is identical; the scale is a natural step up.</strong></p>
+    </div>
+    <div class="landmark-card">
+      <div class="landmark-card-icon">⚡</div>
+      <h3>Speed Under Shifting Priorities</h3>
+      <p>Fashion retail pivots fast. I've operated in environments where a government system fails overnight and needs to be live again in days. <strong>Handling shifting priorities without losing data quality</strong> is my operating mode, not an occasional skill.</p>
+    </div>
+    <div class="landmark-card">
+      <div class="landmark-card-icon">🤝</div>
+      <h3>Customer-First Values</h3>
+      <p>Landmark's customer-centric culture resonates with how I've always worked — translating complex data into decisions that serve end users, whether that's a government employee or a retail buyer planning next season's OTB. <strong>The data exists to serve people.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- JD MATCH -->
+<section class="match-section" id="match">
+  <div class="section-label">Skills Alignment</div>
+  <h2 class="section-title">JD vs. <em>Track Record</em></h2>
+  <div class="divider"></div>
+  <p class="section-subtitle">Every requirement in the job description maps directly to something I've already done in a live production environment.</p>
+  <table class="match-table">
+    <thead>
+      <tr>
+        <th>What Landmark Needs</th>
+        <th>What I've Already Done <span class="match-badge">Live</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Generate territory-wide stock and sales reports to drive reorder strategies</td>
+        <td>Built and maintained stock/sales reporting pipelines for UAE and KSA enterprise clients simultaneously at Reach Group — outputs used directly for operational decisions</td>
+      </tr>
+      <tr>
+        <td>Create order and distribution sheets, verify proforma invoices against original orders</td>
+        <td>Designed structured data pipelines with schema validation — enforcing that outputs match source specifications exactly, the same discipline proforma verification requires</td>
+      </tr>
+      <tr>
+        <td>Act as primary data hub for territory queries on style, pricing, and status</td>
+        <td>Served as sole technical point-of-contact for all cross-territory data queries at Reach Group — fielding pricing, status, and product queries from stakeholders in two markets daily</td>
+      </tr>
+      <tr>
+        <td>High-speed, accurate data entry and sample tracking updates</td>
+        <td>Maintained 500+ active government records under zero-disruption conditions at Emdad — accuracy was non-negotiable, speed was required, both delivered simultaneously</td>
+      </tr>
+      <tr>
+        <td>Microsoft Excel proficiency</td>
+        <td>Advanced Excel used daily — pivot tables, VLOOKUP/XLOOKUP, conditional formatting, structured reporting templates for enterprise client deliverables</td>
+      </tr>
+      <tr>
+        <td>Minimum 1 year retail/data experience</td>
+        <td>2+ years of live data operations across commercial and enterprise environments in UAE and KSA — handling structured data pipelines, operational reporting, and real-time system management</td>
+      </tr>
+      <tr>
+        <td>Flexibility with shifting priorities in a fast-moving industry</td>
+        <td>Rebuilt a live government system from scratch in 6 weeks while maintaining zero disruption to 500+ active users — if that isn't flexibility under pressure, nothing is</td>
+      </tr>
+      <tr>
+        <td>Own UAE sponsor visa and medical insurance</td>
+        <td>✓ Own UAE visa held · ✓ Medical insurance held · Available immediately</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section" id="experience">
+  <div class="section-label">Work History</div>
+  <h2 class="section-title">Experience That <em>Transfers</em></h2>
+  <div class="divider"></div>
+  <p class="section-subtitle">Not aspirational experience. Live, ongoing, production-grade data operations — right now.</p>
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-date">May 2025 – Present</span>
+        <span class="exp-company">Reach Group · Dubai, UAE</span>
+      </div>
+      <h3>Technical Staff — Commercial Client Operations</h3>
+      <ul class="exp-points">
+        <li>Generated <strong>territory-wide stock and sales reports</strong> for UAE and KSA enterprise clients — directly driving reorder and restocking decisions across two markets</li>
+        <li>Designed structured data pipelines with <strong>enforced schema consistency</strong> — the same discipline required for order sheets, proforma verification, and distribution planning</li>
+        <li>Primary data point-of-contact for all cross-territory queries on <strong>status, pricing, and product details</strong> — managing information flow under daily operational pressure</li>
+        <li>Delivered <strong>7× system performance improvement</strong> for UAE government client; reduced reporting overhead by 40%</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-date">Oct 2024 – Present</span>
+        <span class="exp-company">Emdad Human Resources · Riyadh, KSA (Remote)</span>
+      </div>
+      <h3>Critical Systems Support Engineer</h3>
+      <ul class="exp-points">
+        <li>Sole engineer on a live government system failure — rebuilt completely with <strong>500+ active records, zero service disruption</strong> in six weeks</li>
+        <li>Established monitoring, alerting, and operational runbooks — keeping data <strong>clean, auditable, and compliant</strong> under strict government requirements</li>
+        <li>Implemented PII-compliant data handling — privacy-by-design data architecture for a mission-critical HR system</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-date">Jun 2024 – Apr 2025</span>
+        <span class="exp-company">Maura · MIT-Founded Startup · UAE (Hybrid)</span>
+      </div>
+      <h3>AI Systems Engineer Intern</h3>
+      <ul class="exp-points">
+        <li>Owned <strong>end-to-end data pipelines</strong> from feature extraction through production model delivery — treating data quality as non-negotiable at every stage</li>
+        <li>Operated with direct accountability to US leadership, delivering <strong>independently to precise specifications</strong> on tight timelines</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-date">Aug 2023 – Jun 2024</span>
+        <span class="exp-company">Chamberly · UAE</span>
+      </div>
+      <h3>iOS Developer — ML Integration</h3>
+      <ul class="exp-points">
+        <li>Shipped <strong>ML-powered product features</strong> (PoseNet body measurement, Amazon ML exercise detection) on iOS — cross-functional delivery across design, engineering, and client requirements</li>
+        <li>Built real-time data pipelines from sensor input through cloud storage (ARKit + Firebase), managing schema evolution and live inference</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section">
+  <div class="section-label">Capabilities</div>
+  <h2 class="section-title">Tools & <em>Skills</em></h2>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3>Data & Excel</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Microsoft Excel</span>
+        <span class="skill-tag">Pivot Tables</span>
+        <span class="skill-tag">VLOOKUP / XLOOKUP</span>
+        <span class="skill-tag">Stock Reporting</span>
+        <span class="skill-tag">Order Sheets</span>
+        <span class="skill-tag">Data Validation</span>
+        <span class="skill-tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>Retail Operations</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Multi-territory Reporting</span>
+        <span class="skill-tag">Reorder Strategy</span>
+        <span class="skill-tag">Proforma Verification</span>
+        <span class="skill-tag">Sample Tracking</span>
+        <span class="skill-tag">Pricing Data</span>
+        <span class="skill-tag">Stakeholder Comms</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>Technical</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">AWS Certified</span>
+        <span class="skill-tag">Firebase</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">MERN Stack</span>
+        <span class="skill-tag">Machine Learning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="creds-section" id="credentials">
+  <div class="section-label">Education & Credentials</div>
+  <h2 class="section-title">Academic & <em>Professional</em> Record</h2>
+  <div class="divider"></div>
+  <div class="creds-grid">
+    <div class="cred-item">
+      <div class="cred-icon">🎓</div>
+      <div class="cred-body">
+        <h4>B.Tech Computer Science & Engineering</h4>
+        <p>IIIT Kottayam · 2021–2025 · Data Structures, Mathematical Modelling, Systems Design</p>
+      </div>
+    </div>
+    <div class="cred-item">
+      <div class="cred-icon">☁️</div>
+      <div class="cred-body">
+        <h4>AWS Certified Cloud Practitioner</h4>
+        <p>Amazon Web Services · Feb 2024–Present · Active certification</p>
+      </div>
+    </div>
+    <div class="cred-item">
+      <div class="cred-icon">🏛️</div>
+      <div class="cred-body">
+        <h4>HPAIR Harvard Virtual Conference</h4>
+        <p>Harvard University · 2025 · Selected Delegate · Global trade & industry transitions</p>
+      </div>
+    </div>
+    <div class="cred-item">
+      <div class="cred-icon">🤖</div>
+      <div class="cred-body">
+        <h4>Oxford ML Summer School (OxML)</h4>
+        <p>University of Oxford · 2025 · ML Fundamentals, Generative AI, Deep Learning</p>
+      </div>
+    </div>
+    <div class="cred-item">
+      <div class="cred-icon">📐</div>
+      <div class="cred-body">
+        <h4>National Centre for Mathematics — Advanced Programme</h4>
+        <p>NCM India · 2024 · Selected alongside PhD candidates from IITs</p>
+      </div>
+    </div>
+    <div class="cred-item">
+      <div class="cred-icon">🔬</div>
+      <div class="cred-body">
+        <h4>Computer Vision Research · NIT Trichy</h4>
+        <p>Under Dr. M. Sridevi · 2023–2024 · Faculty-supervised summer research internship</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label">Let's Connect</div>
+  <h2>Ready to <em style="color:var(--red);font-style:normal;">Talk</em></h2>
+  <p>Own UAE visa · Medical insurance · Immediate availability · Dubai-based</p>
+  <div class="contact-links">
+    <a href="mailto:georgevjr03@gmail.com" class="contact-link">✉ georgevjr03@gmail.com</a>
+    <a href="tel:+971509382514" class="contact-link">📞 +971 50 938 2514</a>
+    <a href="https://github.com/georgevjr03" class="contact-link" target="_blank">⌨ github.com/georgevjr03</a>
+  </div>
+</section>
+
+<footer>
+  George Varughese Kaimoottil · Buying Intern Application · Landmark Group Dubai · 2026
+</footer>
+
+</body>
+</html>
